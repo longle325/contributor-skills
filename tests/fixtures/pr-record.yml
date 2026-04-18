@@ -1,0 +1,24 @@
+---
+name: pr-record
+schema_version: "1.0"
+generated_at: "2026-01-15T11:00:00Z"
+repository: "example/test-repo"
+pr:
+  number: 99
+  url: "https://github.com/example/test-repo/pull/99"
+  branch: "fix-issue-42"
+  base: "main"
+  head: "contributor:fix-issue-42"
+  status: "open"
+  draft: true
+  labels:
+    - "bug"
+    - "ai-assisted"
+  requested_reviewers: []
+  checks_status: "pending"
+  mergeable: null
+  human_approved: true
+  ai_disclosure:
+    included: true
+    format: "section + co-authored-by"
+    tool_name: "OpenCode OSS Contributor"

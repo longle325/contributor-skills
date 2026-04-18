@@ -1,0 +1,25 @@
+// Example oh-my-openagent.json configuration for OSS Contributor Skills
+// Add this to your ~/.config/opencode/oh-my-openagent.json
+// Replace model values with your preferred provider/model
+{
+  "$schema": "https://raw.githubusercontent.com/code-yeongyu/oh-my-openagent/dev/assets/oh-my-opencode.schema.json",
+  "agents": {
+    "hephaestus": { "model": "anthropic/claude-sonnet-4" },
+    "oracle": { "model": "anthropic/claude-sonnet-4" },
+    "librarian": { "model": "anthropic/claude-sonnet-4" },
+    "explore": { "model": "anthropic/claude-sonnet-4" }
+  },
+  "categories": {
+    "deep": { "model": "anthropic/claude-sonnet-4" },
+    "quick": { "model": "anthropic/claude-sonnet-4" },
+    "ultrabrain": { "model": "anthropic/claude-sonnet-4" }
+  },
+  "skills": {
+    "sources": [
+      {
+        "path": "/path/to/oss-contributor-skills/skills",
+        "recursive": true
+      }
+    ]
+  }
+}

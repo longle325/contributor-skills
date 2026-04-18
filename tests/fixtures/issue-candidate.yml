@@ -1,0 +1,28 @@
+---
+name: issue-candidate
+schema_version: "1.0"
+generated_at: "2026-01-15T10:30:00Z"
+repository: "example/test-repo"
+candidates:
+  - issue_number: 42
+    title: "Fix null pointer in auth handler"
+    url: "https://github.com/example/test-repo/issues/42"
+    labels: ["bug", "good-first-issue"]
+    score:
+      feasibility: 0.8
+      clarity: 0.9
+      ai_policy_compatible: 1.0
+      staleness: 0.7
+      existing_prs: 1.0
+      overall: 0.86
+    category: "bug"
+    scope_estimate: "small"
+    ai_contribution_policy:
+      found: true
+      source: "CONTRIBUTING.md"
+      stance: "permissive"
+      requirements:
+        - "Link to approved issue"
+        - "Disclose AI tool usage"
+    triage_notes: "Clear bug report with reproduction steps. No existing PRs."
+    human_selected: true

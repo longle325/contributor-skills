@@ -1,0 +1,52 @@
+---
+name: repo-context
+schema_version: "1.0"
+generated_at: "2026-01-15T10:45:00Z"
+repository: "example/test-repo"
+issue_number: 42
+branch: "fix-issue-42"
+clone_path: "/tmp/oss-workspace/test-repo"
+architecture:
+  language: "typescript"
+  framework: "next.js"
+  package_manager: "npm"
+  test_runner: "vitest"
+  linter: "eslint"
+  type_checker: "tsc"
+  build_command: "npm run build"
+  test_command: "npm test"
+  lint_command: "npm run lint"
+  typecheck_command: "npm run typecheck"
+key_directories:
+  src: "src/"
+  tests: "tests/"
+  config: "."
+  docs: "docs/"
+conventions:
+  commit_style: "conventional"
+  commit_scope_pattern: "feat|fix|docs|test|refactor|chore"
+  branch_naming: "fix/issue-{number}"
+  pr_description_format: "conventional"
+  requires_tests: true
+  requires_typecheck: true
+  requires_lint: true
+ai_policy:
+  stance: "permissive"
+  disclosure_required: true
+  disclosure_format: "Co-authored-by: AI Assistant <noreply@ai.com>"
+  must_link_issue: true
+  must_understand_every_line: true
+relevant_files:
+  - path: "src/auth/handler.ts"
+    relevance: "high"
+    reason: "Contains the null pointer reported in issue"
+  - path: "src/auth/handler.test.ts"
+    relevance: "high"
+    reason: "Existing tests for auth handler"
+localization:
+  file: "src/auth/handler.ts"
+  element: "authenticate()"
+  lines: "45-62"
+  confidence: 0.85
+  method: "hybrid"
+  reasoning: "Issue mentions null pointer in auth → found authenticate() without null check"
