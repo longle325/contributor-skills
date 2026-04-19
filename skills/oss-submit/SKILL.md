@@ -7,7 +7,10 @@ description: >
   'submit PR', 'create PR', 'open pull request', 'push changes', 'submit contribution',
   'make a PR', 'send PR', 'create pull request'. Use this skill whenever the user wants to
   submit their implemented changes as a pull request to an open-source project.
-argument-hint: "[--draft] [--reviewer username]"
+license: MIT
+compatibility: Requires git, GitHub CLI (gh), and internet access
+metadata:
+  version: "1.0"
 ---
 
 # OSS Submit — PR Creation with Human Gate
@@ -145,7 +148,7 @@ Fixes #ISSUE_NUMBER
 - [x] Manual testing: [describe what you manually verified]
 
 ## AI Disclosure
-This pull request was created with AI assistance using OpenCode. The code was
+This pull request was created with AI assistance. The code was
 reviewed and verified by a human contributor before submission. Every line of
 the change has been understood and can be explained by the contributor.
 ```
@@ -261,7 +264,7 @@ pr:
   ai_disclosure:
     included: true
     format: "section + co-authored-by"
-    tool_name: "OpenCode OSS Contributor"
+    tool_name: "AI Coding Assistant"
 ```
 
 ## Constraints

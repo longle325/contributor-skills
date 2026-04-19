@@ -7,7 +7,10 @@ description: >
   'respond to review', 'review comments', 'PR review', 'code review response',
   'implement review feedback', 'address PR feedback'. Use this skill whenever there are
   review comments on a PR that need to be addressed, even if the user just says 'check my PR'.
-argument-hint: "[--pr-number 456]"
+license: MIT
+compatibility: Requires git, GitHub CLI (gh), and internet access
+metadata:
+  version: "1.0"
 ---
 
 # OSS Review — PR Review Feedback Handler

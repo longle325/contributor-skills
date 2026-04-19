@@ -6,7 +6,10 @@ description: >
   and writes change-summary.md. Triggers on: 'implement fix', 'implement feature', 'write the code',
   'fix the bug', 'make the change', 'contribute code', 'solve the issue', 'code the fix'.
   Use this skill whenever the user wants to implement changes for an open-source issue they've identified.
-argument-hint: "[--issue-number 123] [--approach 'description of approach']"
+license: MIT
+compatibility: Requires git, GitHub CLI (gh), and internet access
+metadata:
+  version: "1.0"
 ---
 
 # OSS Implement — Code Implementation with Verification

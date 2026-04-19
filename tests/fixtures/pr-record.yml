@@ -21,4 +21,4 @@ pr:
   ai_disclosure:
     included: true
     format: "section + co-authored-by"
-    tool_name: "OpenCode OSS Contributor"
+    tool_name: "AI Coding Assistant"

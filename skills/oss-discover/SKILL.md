@@ -7,7 +7,10 @@ description: >
   'good first issue', 'open source contribution', 'find bugs to fix', 'issue search',
   'contribute to open source', 'find work', 'issue triage'. Use this skill whenever the user
   wants to find open-source issues to work on, even if they don't explicitly say 'discover'.
-argument-hint: "<owner/repo> [--labels bug,good-first-issue] [--limit 10] [--sort score]"
+license: MIT
+compatibility: Requires git, GitHub CLI (gh), and internet access
+metadata:
+  version: "1.0"
 ---
 
 # OSS Discover — Issue Discovery & Scoring

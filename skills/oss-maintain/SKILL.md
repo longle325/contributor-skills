@@ -7,7 +7,10 @@ description: >
   'update PR', 'sync with upstream', 'merge conflict', 'stale branch', 'rebase onto main',
   'update fork', 'sync fork'. Use this skill whenever a PR has merge conflicts, is behind
   the base branch, or needs to be updated.
-argument-hint: "[--pr-number 456] [--rebase-onto main]"
+license: MIT
+compatibility: Requires git, GitHub CLI (gh), and internet access
+metadata:
+  version: "1.0"
 ---
 
 # OSS Maintain — Branch & PR Maintenance

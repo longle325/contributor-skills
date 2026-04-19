@@ -7,7 +7,10 @@ description: >
   'extract conventions', 'localize issue', 'repository analysis', 'setup contribution',
   'analyze codebase', 'contribution setup', 'read contributing'. Use this skill whenever
   the user wants to understand an unfamiliar open-source codebase, even if they don't say 'onboard'.
-argument-hint: "<owner/repo> [--issue-number 123] [--branch fix-issue-123]"
+license: MIT
+compatibility: Requires git, GitHub CLI (gh), and internet access
+metadata:
+  version: "1.0"
 ---
 
 # OSS Onboard — Repository Onboarding & Context Extraction

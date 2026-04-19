@@ -7,7 +7,10 @@ description: >
   'oss pipeline', 'full contribution', 'run oss pipeline', 'start contributing', 'open source workflow',
   'oss contribute', 'contribute to repo', 'make an open source contribution'. Use this skill whenever
   the user wants to do a full open-source contribution, even if they just say 'I want to contribute'.
-argument-hint: "<owner/repo> [--issue-number 123] [--labels bug] [--draft]"
+license: MIT
+compatibility: Requires git, GitHub CLI (gh), and internet access
+metadata:
+  version: "1.0"
 ---
 
 # OSS Conduct — Full Pipeline Orchestration
@@ -54,11 +57,7 @@ Stage 6: MAINTAIN    → oss-maintain    → maintenance-log.md
 
 ### Stage 1: Discover
 
-Invoke the `oss-discover` skill:
-
-```
-skill(name="oss-discover", user_message="owner/repo --labels bug,good-first-issue --limit 10")
-```
+Invoke the `oss-discover` skill with the arguments: `owner/repo --labels bug,good-first-issue --limit 10`
 
 **After completion**: Present the scored candidates to the user.
 
@@ -79,11 +78,7 @@ After selection, update `human_selected: true` in `.oss/issue-candidate.yml`.
 
 ### Stage 2: Onboard
 
-Invoke the `oss-onboard` skill:
-
-```
-skill(name="oss-onboard", user_message="owner/repo --issue-number SELECTED_ISSUE")
-```
+Invoke the `oss-onboard` skill with the arguments: `owner/repo --issue-number SELECTED_ISSUE`
 
 **After completion**: Review `.oss/repo-context.yml` for completeness. Check:
 - Architecture detected? (language, framework, test/lint/build commands)
@@ -97,11 +92,7 @@ If any critical information is missing, re-run `oss-onboard` or manually fill ga
 
 ### Stage 3: Implement
 
-Invoke the `oss-implement` skill:
-
-```
-skill(name="oss-implement", user_message="--issue-number SELECTED_ISSUE")
-```
+Invoke the `oss-implement` skill with the arguments: `--issue-number SELECTED_ISSUE`
 
 **After completion**: Review `.oss/change-summary.md`. Check:
 - All verification steps passed?
@@ -113,11 +104,7 @@ If any issues, tell the user and suggest re-running `oss-implement` or fixing ma
 
 ### Stage 4: Submit
 
-Invoke the `oss-submit` skill:
-
-```
-skill(name="oss-submit", user_message="--draft")
-```
+Invoke the `oss-submit` skill with the arguments: `--draft`
 
 **GATE 2**: User must review the complete diff AND PR description before submission. No auto-submit.
 
@@ -135,11 +122,7 @@ This stage is reactive — it triggers when review comments appear on the PR.
 gh pr view PR_NUMBER --repo OWNER/REPO --json reviews,comments --jq '.reviews | length'
 ```
 
-If new reviews are found, invoke the `oss-review` skill:
-
-```
-skill(name="oss-review", user_message="--pr-number PR_NUMBER")
-```
+If new reviews are found, invoke the `oss-review` skill with the arguments: `--pr-number PR_NUMBER`
 
 **GATE 3**: User must approve all proposed responses before they're posted. No auto-posting.
 
@@ -155,11 +138,7 @@ This stage is reactive — it triggers when the PR falls behind or has conflicts
 gh pr view PR_NUMBER --repo OWNER/REPO --json mergeable,statusCheckRollup
 ```
 
-If `mergeable: CONFLICTING` or the branch is behind, invoke the `oss-maintain` skill:
-
-```
-skill(name="oss-maintain", user_message="--pr-number PR_NUMBER")
-```
+If `mergeable: CONFLICTING` or the branch is behind, invoke the `oss-maintain` skill with the arguments: `--pr-number PR_NUMBER`
 
 ## Resume Capability
 

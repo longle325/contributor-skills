@@ -1,6 +1,6 @@
-# OSS Contributor Skills for OpenCode
+# OSS Contributor Skills
 
-A suite of 7 composable skills that transform [OpenCode](https://opencode.ai) into an autonomous open-source contributor — with human gates, AI disclosure, and project convention compliance built in.
+A suite of 7 composable skills that transform any AI coding agent into an autonomous open-source contributor — with human gates, AI disclosure, and project convention compliance built in.
 
 > **Platform support**: GitHub only. These skills use the `gh` CLI for all GitHub interactions. GitLab and Bitbucket are not currently supported — contributions to add support are welcome.
 
@@ -51,33 +51,19 @@ Skills communicate via YAML/Markdown files in `.oss/`:
 
 ## Installation
 
-### Option 1: Copy to OpenCode skills directory
+### Install via Skills CLI (recommended)
 
 ```bash
-# Install all skills
-cp -r skills/* ~/.config/opencode/skills/
-
-# Or install individual skills
-cp -r skills/oss-discover ~/.config/opencode/skills/
+npx skills add <owner/repo>
 ```
 
-### Option 2: Configure via oh-my-openagent.json
+This installs the skills for your AI coding agent (Claude Code, Cursor, Windsurf, Cline, OpenCode, Roo, and 20+ others).
 
-Add skill paths to your `~/.config/opencode/oh-my-openagent.json`:
-
-```jsonc
-{
-  "skills": {
-    "sources": [
-      { "path": "/path/to/oss-contributor-skills/skills", "recursive": true }
-    ]
-  }
-}
-```
+Browse skills at [skills.sh](https://skills.sh/).
 
 ### Verify installation
 
-In OpenCode, invoke any skill:
+Invoke any skill in your agent. For example, in OpenCode:
 
 ```
 /oss-discover facebook/react
@@ -117,6 +103,8 @@ This runs the complete pipeline: discover → onboard → implement → submit, 
 /oss-maintain --pr-number 42
 ```
 
+> **Note**: The slash-command syntax above is shown for OpenCode. Other agents may invoke skills differently — consult your agent's documentation for skill invocation methods.
+
 ## Safety Guardrails
 
 These 10 rules are enforced across all skills:
@@ -134,7 +122,6 @@ These 10 rules are enforced across all skills:
 
 ## Requirements
 
-- [OpenCode](https://opencode.ai) with [oh-my-openagent](https://github.com/code-yeongyu/oh-my-openagent) plugin
 - [GitHub CLI](https://cli.github.com/) (`gh`) — installed and authenticated
 - Git — installed and configured
 - Python 3.8+ with PyYAML (for schema validation: `pip install pyyaml`)
